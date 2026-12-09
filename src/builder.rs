@@ -2156,6 +2156,7 @@ fn optionally_install_rustls_cryptoprovider() {
 	INIT_CRYPTO.call_once(|| {
 		// Ensure we always install a `CryptoProvider` for `rustls` if it was somehow not previously installed by now.
 		if rustls::crypto::CryptoProvider::get_default().is_none() {
+			#[allow(deprecated)]
 			let _ = rustls::crypto::ring::default_provider().install_default();
 		}
 
